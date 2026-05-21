@@ -1,0 +1,535 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.cdnfonts.com/css/cascadia-code');
+
+:root {
+    /* Theme color variables - Violet focused */
+    --primary: #7C3AED;
+    --primary-hover: #8B5CF6;
+    --primary-light: #A855F7;
+    
+    --bg-page: #0B0A0F;
+    --bg-surface: #13111C;
+    --bg-element: #1B1826;
+    --bg-element-hover: #221F30;
+    --border-color: #262335;
+    --border-focus: #7C3AED;
+
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --text-muted: #5C5870;
+
+    --btn-danger: #DC2626;
+    --btn-danger-hover: #EF4444;
+    --btn-success: #059669;
+    --btn-success-hover: #10B981;
+}
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+}
+
+/* Home / Join page wrapper */
+.homePageWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    height: 100vh;
+    background: radial-gradient(circle at 50% 50%, #171329 0%, #0B0A0F 100%);
+    padding: 20px;
+}
+
+/* Premium Vercel-like Form Card */
+.formWrapper {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    border-radius: 12px;
+    width: 420px;
+    max-width: 100%;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.logoContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.brandingName {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logoIcon {
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(124, 58, 237, 0.3));
+}
+
+.mainLabel {
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.5;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.inputBox {
+    padding: 12px 14px;
+    border-radius: 6px;
+    outline: none;
+    border: 1px solid var(--border-color);
+    background: var(--bg-element);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.inputBox::placeholder {
+    color: var(--text-muted);
+}
+
+.inputBox:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+/* Global button styles */
+.btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.joinBtn {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+    margin-top: 6px;
+}
+
+.joinBtn:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
+}
+
+.joinBtn:active {
+    transform: translateY(1px);
+}
+
+.createInfo {
+    margin: 12px auto 0 auto;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.createNewBtn {
+    color: var(--primary-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border-bottom: 1px dashed transparent;
+}
+
+.createNewBtn:hover {
+    color: #C084FC;
+    border-bottom-color: #C084FC;
+}
+
+/* Workspace Layout styles */
+.mainWrap {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    height: 100vh;
+}
+
+@media screen and (min-width: 480px) {
+    .mainWrap {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        height: 100vh;
+    }
+}
+
+/* Sidebar Sectioning */
+.aside {
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-color);
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.asideHeader {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.asideContent {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.asideFooter {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #100E17;
+}
+
+/* Section Header Styles */
+.collaboratorsSection, .settingsSection {
+    display: flex;
+    flex-direction: column;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.sectionTitle {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.collaboratorCount {
+    background: var(--bg-element);
+    border: 1px solid var(--border-color);
+    color: var(--primary-light);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+/* Client avatar and active list styles */
+.clientsList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.client {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.client:hover {
+    background-color: var(--bg-element);
+}
+
+.clientAvatarWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.statusDot {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: var(--btn-success-hover);
+    border: 2px solid var(--bg-surface);
+    border-radius: 50%;
+}
+
+.userName {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+/* Control group for options */
+.controlGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.controlLabel {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.selectWrapper {
+    position: relative;
+}
+
+/* Custom styled Select dropdown */
+.seLang {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    background: var(--bg-element);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px 32px 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align-last: left;
+    outline: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 14px;
+}
+
+.seLang:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+/* File Upload Button */
+.uploadFileBtn {
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--bg-element);
+    color: var(--text-primary);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.uploadFileBtn:hover {
+    background: var(--bg-element-hover);
+    border-color: var(--primary);
+    color: white;
+}
+
+.btnIcon {
+    flex-shrink: 0;
+}
+
+/* Sidebar action button modifiers */
+.copyBtn {
+    background-color: var(--bg-element);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.copyBtn:hover {
+    background-color: var(--bg-element-hover);
+    border-color: var(--primary);
+}
+
+.leaveBtn {
+    background: transparent;
+    border: 1px solid var(--btn-danger);
+    color: #F87171;
+}
+
+.leaveBtn:hover {
+    background: rgba(220, 38, 38, 0.1);
+    border-color: var(--btn-danger-hover);
+    color: #FCA5A5;
+}
+
+/* Editor layout wrap */
+.editorWrap {
+    background: var(--bg-page);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* CodeMirror Redefines */
+.CodeMirror {
+    font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace !important;
+    height: 100vh !important;
+    width: 100% !important;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-top: 10px;
+    background: transparent !important;
+}
+
+/* File Preview Overlay Modal */
+.filePreview {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 10, 15, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.filePreviewContainer {
+    width: min(850px, 95vw);
+    max-height: 85vh;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border: 1px solid var(--border-color);
+    animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideUp {
+    from {
+        transform: translateY(12px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.filePreviewContainer h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.filePreviewContainer pre {
+    background: var(--bg-page);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-y: auto;
+    max-height: 50vh;
+    font-family: "Cascadia Code", "Fira Code", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    border: 1px solid var(--border-color);
+    color: #E2E8F0;
+}
+
+.filePreviewContainer pre::-webkit-scrollbar {
+    width: 6px;
+}
+
+.filePreviewContainer pre::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.filePreviewContainer > div {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.filePreviewContainer button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+#appendBtn {
+    background: var(--primary);
+    color: white;
+}
+
+#appendBtn:hover {
+    background: var(--primary-hover);
+}
+
+#replaceBtn {
+    background: var(--btn-danger);
+    color: white;
+}
+
+#replaceBtn:hover {
+    background: var(--btn-danger-hover);
+}
+
+#cancelBtn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+#cancelBtn:hover {
+    background: var(--bg-element);
+    color: var(--text-primary);
+}

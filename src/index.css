@@ -1,0 +1,32 @@
+* {
+    font-variant-ligatures: none;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #0B0A0F;
+    color: #F3F4F6;
+    overflow-x: hidden;
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B0A0F;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #252233;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3B3754;
+}
